@@ -93,7 +93,7 @@ class TurnToConfig extends Template
         }
 
         $additionalConfigData['locale'] = $this->localeResolver->getLocale();
-        $additionalConfigData['extensionVersion'] = ['magentoVersion'=> $this->version->getMagentoVersion(), 'turnToCart' => $this->version->getModuleVersion()];
+        $additionalConfigData['commercePlatform'] = ['name' => 'magento2', 'platformVersion' => $this->version->getMagentoVersion(), 'pluginVersion' => $this->version->getModuleVersion()];
         $additionalConfigData['sso'] = ['userDataFn' => null];
 
         if ($this->config->getConfigBool(ConfigModel::QA_ENABLE)) {
