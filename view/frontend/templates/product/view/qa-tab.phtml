@@ -4,7 +4,7 @@
  * See COPYING.txt for license details.
  */
 
-use Magento\Backend\Block\Template;
+use Magento\Framework\View\Element\Template;
 use TurnTo\SocialCommerce\Model\Config;
 use TurnTo\SocialCommerce\ViewModel\Widget as ViewModel;
 
@@ -14,8 +14,8 @@ use TurnTo\SocialCommerce\ViewModel\Widget as ViewModel;
  */
 $viewModel = $block->getViewModel();
 ?>
-<div id="tt-instant-answers-widget"></div>
-<div id="tt-qa-list"></div>
-<?php if ($viewModel->getConfigBool(Config::CHECKOUT_ENABLE_COMMENTS_PDP)): ?>
-<div id="tt-chatter-widget"></div>
+<?php if ($viewModel->getIsEnabled() && $viewModel->getConfigBool(Config::QA_ENABLE)): ?>
+    <div id="tt-instant-answers-widget"></div>
+    <div id="tt-qa-list"></div>
+    <?= /* @noEscape */ $block->getChildHtml() ?>
 <?php endif; ?>

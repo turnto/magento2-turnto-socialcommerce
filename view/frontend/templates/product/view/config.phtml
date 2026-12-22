@@ -4,7 +4,7 @@
  * See COPYING.txt for license details.
  */
 
-use Magento\Backend\Block\Template;
+use Magento\Framework\View\Element\Template;
 use TurnTo\SocialCommerce\ViewModel\ConfigJs as ViewModel;
 
 /**
@@ -15,7 +15,7 @@ $viewModel = $block->getViewModel();
 ?>
 
 <?php if ($viewModel->getIsEnabled()): ?>
-<script type="text/javascript">
+<script>
     (function (window) {
         window.scrollToTab = function scrollToTab(teaserContainer, clickElement, container, tab) {
             teaserContainer.find(clickElement).click(function (event) {

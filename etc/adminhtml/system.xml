@@ -85,7 +85,7 @@
                 <field id="visual_content_gallery_row" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInStore="1" showInWebsite="1">
                     <label>Enable PDP Gallery Row</label>
                     <comment><![CDATA[
-                        Enable the visual content gallery row widget on the product detail page.
+                        Display the visual content gallery row widget on the product detail page.
                     ]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
@@ -103,7 +103,7 @@
                  <field id="enable_reviews_teaser" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInStore="1" showInWebsite="1">
                     <label>Enable Reviews Teaser</label>
                     <comment><![CDATA[
-                       Enable the reviews teaser below the product name on the product details page.
+                       Display the reviews teaser below the product name on the product details page.
                     ]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <depends>
@@ -114,7 +114,7 @@
                  <field id="enable_qa_teaser" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInStore="1" showInWebsite="1">
                     <label>Enable Questions &amp; Answers Teaser</label>
                     <comment><![CDATA[
-                       Show the Q&A teaser below the product name on the product details page.
+                       Display the Q&A teaser below the product name on the product details page.
                     ]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <depends>
@@ -125,7 +125,7 @@
                  <field id="enable_comments_teaser" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInStore="1" showInWebsite="1">
                      <label>Enable Comments Teaser</label>
                      <comment><![CDATA[
-                        Enable comment count in teaser on product details page.
+                        Display comment count in teaser on product details page.
                     ]]></comment>
                      <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                      <depends>
@@ -139,7 +139,7 @@
                 <field id="enable_js_order_feed" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInStore="1" showInWebsite="1">
                     <label>Enable Javascript Order Feed</label>
                     <comment><![CDATA[
-                        Enable Javascript on the Order Success page used to send order information to Emplifi. *Required for Checkout Comment Capture
+                        Add Javascript to the Order Success page to send order information to Emplifi. *Required for Checkout Comment Capture
                     ]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
@@ -156,7 +156,7 @@
                 <field id="enable_comments_pdp" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInStore="1" showInWebsite="1">
                     <label>Enable Comments Display</label>
                     <comment><![CDATA[
-                        Enable viewing checkout comments on the product details page.
+                        Display checkout comments in a Comments tab on the product details page.
                     ]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <depends>
@@ -166,7 +166,7 @@
                 <field id="enable_top_comments" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInStore="1" showInWebsite="1">
                     <label>Enable Top Comments Display</label>
                     <comment><![CDATA[
-                        Enable top comments block on the product details page
+                        Display top comments on the product details page
                     ]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <depends>
@@ -176,7 +176,7 @@
                 <field id="enable_comments_pinboard_teaser" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInStore="1" showInWebsite="1">
                     <label>Enable Comments Pinboard Teaser</label>
                     <comment><![CDATA[
-                        Enable comments pinboard teaser block on the product details page
+                        Display comments pinboard teaser on the product details page
                     ]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <depends>

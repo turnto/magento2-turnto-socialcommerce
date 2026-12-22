@@ -48,6 +48,13 @@
                     <argument name="view_model" xsi:type="object">TurnTo\SocialCommerce\ViewModel\Widget</argument>
                 </arguments>
             </block>
+            <block ifconfig="turnto_socialcommerce_configuration/checkout_comments/enable_comments_pdp" class="Magento\Framework\View\Element\Template" template="TurnTo_SocialCommerce::product/view/comments-tab.phtml" name="turnto.comments.tab" as="turnto_comments" group="detailed_info" after="-">
+                <arguments>
+                    <argument name="title" translate="true" xsi:type="string">Comments</argument>
+                    <argument name="sort_order" xsi:type="string">100</argument>
+                    <argument name="view_model" xsi:type="object">TurnTo\SocialCommerce\ViewModel\Widget</argument>
+                </arguments>
+            </block>
             <referenceBlock name="reviews.tab">
                 <arguments>
                     <argument name="view_model" xsi:type="object">TurnTo\SocialCommerce\ViewModel\Widget</argument>

@@ -107,6 +107,14 @@ define([
                 $('#tab-label-reviews-title').click();
             } else if (tabAnchor === '#turnto_qa') {
                 $('#tab-label-turnto_qa-title').click();
+            } else if (tabAnchor === '#turnto_comments') {
+                // Themes may move the comments into the Q&A tab
+                const commentsTab = $('#tab-label-turnto_comments-title');
+                if (commentsTab.length) {
+                    commentsTab.click();
+                } else {
+                    $('#tab-label-turnto_qa-title').click();
+                }
             }
         },
     });

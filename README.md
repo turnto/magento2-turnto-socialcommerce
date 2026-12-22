@@ -89,7 +89,9 @@ When enabled, the extension will add the required code to capture user comments 
 This feature requires enabling JavaScript to capture order data in real-time.
 * **Enable JavaScript Order Feed** – Enable the JavaScript that captures order data in real-time (required for comment capture).
 * **Enable Checkout Comment Capture** – Enable the comment capture form on the checkout success page.
-* **Enable Comments Display** – Enable the comments display on the product details page.
+* **Enable Comments Display** – Enable the comments display in a Comments tab on the product details page. To show the
+  comments in the Q&A tab instead, add `<move element="turnto.comments.tab" destination="turnto.qa.tab"/>` to your
+  theme's `catalog_product_view.xml`. The comments are then only shown when Q&A is enabled.
 * **Enable Top Comments Display** – Enable the top comments display on the product details page.
 * **Enable Comments Pinboard Teaser** – Enable the comments pinboard teaser when the widget is added to a page.
 * **Customer Name Fallback** – Select which address to retrieve the customer's name from if the customer does not have an account.
