@@ -229,13 +229,14 @@ class Ratings
                     if (!$xmlFeed) {
                         throw new UnexpectedValueException('Unable to parse TurnTo aggregate rating feed');
                     }
-                    if (!isset($xmlFeed->products) || !isset($xmlFeed->products->product)) {
+                    if (!isset($xmlFeed->products)) {
                         throw new UnexpectedValueException('Aggregate rating feed is missing product data');
                     }
 
                     $turnToProductsBySku = [];
                     // Take each product in the feed and update its info
-                    foreach ($xmlFeed->products->product as $turnToProduct) {
+                    $turnToProducts = isset($xmlFeed->products->product) ? $xmlFeed->products->product : [];
+                    foreach ($turnToProducts as $turnToProduct) {
                         try {
                             if (!isset($turnToProduct[self::TURNTO_FEED_KEY_SKU])
                                 || !isset($turnToProduct[self::TURNTO_FEED_KEY_REVIEW_COUNT])
@@ -250,13 +251,16 @@ class Ratings
                                 continue;
                             }
 
-                            // Save a record of the product
-                            $feedProducts[$store->getId()][$sku] = true;
                             $reviewCount = (int)$turnToProduct[self::TURNTO_FEED_KEY_REVIEW_COUNT];
                             if ($this->config->getConfigBool(Config::AVERAGE_RATING_IMPORT_AGGREGATE_DATA, $store->getCode())
                                 && isset($turnToProduct[self::TURNTO_FEED_KEY_RELATED_REVIEW_COUNT])
                             ) {
                                 $reviewCount += (int)$turnToProduct[self::TURNTO_FEED_KEY_RELATED_REVIEW_COUNT];
+                            }
+
+                            if ($reviewCount > 0) {
+                                // Save a record of the product
+                                $feedProducts[$store->getId()][$sku] = true;
                             }
 
                             $turnToProductsBySku[$sku] = [
@@ -372,6 +376,7 @@ class Ratings
     protected function resetProducts($feedProducts, $store)
     {
         $collection = $this->productCollectionFactory->create()
+            ->setStoreId($store->getId())
             ->addAttributeToSelect('id')
             ->addAttributeToSelect('name')
             ->addAttributeToSelect('sku')
@@ -388,14 +393,12 @@ class Ratings
             ->addAttributeToFilter(
                 [
                     [
-                        'attribute' => InstallHelper::AVERAGE_RATING_ATTRIBUTE_CODE,
-                        'notnull' => true,
-                        'left'
+                        'attribute' => InstallHelper::RATING_ATTRIBUTE_CODE,
+                        'gt' => 0
                     ],
                     [
                         'attribute' => InstallHelper::REVIEW_COUNT_ATTRIBUTE_CODE,
-                        'notnull' => true,
-                        'left'
+                        'gt' => 0
                     ],
                 ],
                 "",
