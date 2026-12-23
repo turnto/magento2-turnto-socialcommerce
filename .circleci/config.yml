@@ -32,6 +32,7 @@ commands:
           name: Configure Composer for Magento << parameters.magento_version >>
           command: |
             composer config repositories.magento composer https://repo.magento.com/
+            composer config policy.advisories.block false
             composer config allow-plugins.magento/* true
             composer config allow-plugins.laminas/laminas-dependency-plugin true
             composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
