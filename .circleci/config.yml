@@ -23,11 +23,11 @@ commands:
         default: "2.4.9"
     steps:
       - run:
-          name: Use HTTPS instead of SSH for GitHub
+          name: Checkout code over HTTPS
           command: |
-            git config --global url."https://github.com/".insteadOf "git@github.com:"
-            git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
-      - checkout
+            HTTPS_URL=$(echo "$CIRCLE_REPOSITORY_URL" | sed -E 's#^git@github\.com:#https://github.com/#; s#^ssh://git@github\.com/#https://github.com/#')
+            git clone --filter=blob:none "$HTTPS_URL" .
+            git checkout "$CIRCLE_SHA1"
       - run:
           name: Configure Composer for Magento << parameters.magento_version >>
           command: |
