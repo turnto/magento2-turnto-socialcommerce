@@ -33,7 +33,7 @@ commands:
           command: |
             composer config repositories.magento composer https://repo.magento.com/
             composer config policy.advisories.block false
-            composer config allow-plugins.magento/* true
+            composer config allow-plugins.magento/* false
             composer config allow-plugins.laminas/laminas-dependency-plugin true
             composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
             composer config allow-plugins.php-http/discovery true
