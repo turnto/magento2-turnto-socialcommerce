@@ -22,6 +22,11 @@ commands:
         type: string
         default: "2.4.9"
     steps:
+      - run:
+          name: Use HTTPS instead of SSH for GitHub
+          command: |
+            git config --global url."https://github.com/".insteadOf "git@github.com:"
+            git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
       - checkout
       - run:
           name: Configure Composer for Magento << parameters.magento_version >>
