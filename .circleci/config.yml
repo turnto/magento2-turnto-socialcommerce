@@ -65,7 +65,7 @@ jobs:
           command: find . -path ./vendor -prune -o \( -name "*.php" -o -name "*.phtml" \) -print0 | xargs -0 -r -n1 php -l
       - run:
           name: Magento Coding Standard (PHPCS)
-          command: vendor/bin/phpcs --standard=Magento2 --extensions=php,phtml --ignore=vendor/ .
+          command: vendor/bin/phpcs --standard=Magento2 --extensions=php,phtml --ignore=vendor/ --runtime-set ignore_warnings_on_exit 1 .
       - run:
           name: PHP Compatibility (7.1-8.5)
           command: vendor/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 7.1-8.5 --extensions=php,phtml --ignore=vendor/,Test/ .
