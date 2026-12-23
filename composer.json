@@ -34,6 +34,12 @@
         "magento/module-widget": "101.1.*||101.2.*",
         "php": "^7.1||~8.0.0||~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0"
     },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^0.7 || ^1.0",
+        "magento/magento-coding-standard": "*",
+        "phpstan/phpstan": "^1.9",
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0"
+    },
     "autoload": {
         "files": [
             "registration.php"

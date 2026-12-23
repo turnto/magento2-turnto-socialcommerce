@@ -1,0 +1,105 @@
+version: 2.1
+
+executors:
+  php-executor:
+    parameters:
+      php_version:
+        type: string
+        default: "8.5"
+    docker:
+      - image: cimg/php:<< parameters.php_version >>
+    environment:
+      COMPOSER_MEMORY_LIMIT: "-1"
+    working_directory: ~/project
+
+commands:
+  install-dependencies:
+    parameters:
+      php_version:
+        type: string
+        default: "8.5"
+      magento_version:
+        type: string
+        default: "2.4.9"
+    steps:
+      - checkout
+      - run:
+          name: Configure Composer for Magento << parameters.magento_version >>
+          command: |
+            composer config repositories.magento composer https://repo.magento.com/
+            composer config allow-plugins.magento/* true
+            composer config allow-plugins.laminas/laminas-dependency-plugin true
+            composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+            composer config allow-plugins.php-http/discovery true
+            composer require --no-update --dev "magento/product-community-edition:<< parameters.magento_version >>"
+      - restore_cache:
+          keys:
+            - composer-v1-m<< parameters.magento_version >>-p<< parameters.php_version >>-{{ checksum "composer.json" }}
+            - composer-v1-m<< parameters.magento_version >>-p<< parameters.php_version >>-
+      - run:
+          name: Install dependencies for Magento << parameters.magento_version >>
+          command: |
+            composer update --no-interaction --prefer-dist --no-progress \
+              --ignore-platform-req=ext-soap \
+              --ignore-platform-req=ext-xsl \
+              --ignore-platform-req=ext-sockets
+      - save_cache:
+          key: composer-v1-m<< parameters.magento_version >>-p<< parameters.php_version >>-{{ checksum "composer.json" }}
+          paths:
+            - vendor
+            - ~/.cache/composer
+
+jobs:
+  static-analysis:
+    executor: php-executor
+    steps:
+      - install-dependencies
+      - run:
+          name: PHP syntax check
+          command: find . -path ./vendor -prune -o \( -name "*.php" -o -name "*.phtml" \) -print0 | xargs -0 -r -n1 php -l
+      - run:
+          name: Magento Coding Standard (PHPCS)
+          command: vendor/bin/phpcs --standard=Magento2 --extensions=php,phtml --ignore=vendor/ .
+      - run:
+          name: PHP Compatibility (7.1-8.5)
+          command: vendor/bin/phpcs --standard=PHPCompatibility --runtime-set testVersion 7.1-8.5 --extensions=php,phtml --ignore=vendor/,Test/ .
+      - run:
+          name: Static Analysis (PHPStan)
+          command: vendor/bin/phpstan analyse --no-progress
+
+  unit-tests:
+    parameters:
+      php_version:
+        type: string
+      magento_version:
+        type: string
+    executor:
+      name: php-executor
+      php_version: << parameters.php_version >>
+    steps:
+      - install-dependencies:
+          php_version: << parameters.php_version >>
+          magento_version: << parameters.magento_version >>
+      - run:
+          name: Run PHPUnit
+          command: |
+            mkdir -p test-results/phpunit
+            vendor/bin/phpunit --log-junit test-results/phpunit/results.xml
+      - store_test_results:
+          path: test-results
+
+workflows:
+  magento-module-ci:
+    jobs:
+      - static-analysis:
+          context: magento-repo
+      - unit-tests:
+          name: unit-tests-magento-2.4.8-php-8.3
+          context: magento-repo
+          php_version: "8.3"
+          magento_version: "2.4.8"
+      - unit-tests:
+          name: unit-tests-magento-2.4.9-php-8.5
+          context: magento-repo
+          php_version: "8.5"
+          magento_version: "2.4.9"
